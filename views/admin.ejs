@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-page">
+
+        <!-- Header / Nav -->
+        <header>
+            <h1>Welcome <%= first_name %> 👋</h1>
+            <nav>
+                <a href="/">🏠 Back to Home</a>
+                <a href="/logout">🚪 Log out</a>
+            </nav>
+        </header>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h2>Admin Panel</h2>
+                <ul>
+                    <li><a href="/admin/create-instructor">➕ Instructors</a></li>
+                    <li><a href="/admin/create-class">➕ Create Class</a></li>
+                    <li><a href="/admin/enrollments">📋 Enrollments</a></li>
+                </ul>
+            </aside>
+
+           <main class="dashboard-main">
+    <p>Here is an overview of all active classes and registered students.</p>
+
+    <% if (classes.length > 0) { %>
+        <% classes.forEach(c => { %>
+            <div class="class-box">
+                <h2><%= c.class_name %></h2>
+                <p><%= c.description %></p>
+                <p><strong>Instructor:</strong> <%= c.instructor_first || 'No instructor assigned' %></p>
+                <p><strong>Start Date:</strong> <%= c.start_date || 'N/A' %></p> <p><strong>End Date:</strong> <%= c.end_date || 'N/A' %></p>
+                <p><strong>Schedule:</strong> <%= c.day_of_week || 'N/A' %> <%= c.start_time || 'N/A' %> - <%= c.end_time || 'N/A' %></p>
+                <p><strong>Status:</strong> <%= c.schedule_status || 'N/A' %></p>
+                
+                <h3>Enrolled Students:</h3>
+                <% if (c.students && c.students.length > 0) { %>
+                    <table border="1">
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                        </tr>
+                        <% c.students.forEach(s => { %>
+                            <tr>
+                                <td><%= s.first_name %></td>
+                                <td><%= s.last_name %></td>
+                                <td><%= s.email %></td>
+                            </tr>
+                        <% }) %>
+                    </table>
+                <% } else { %>
+                    <p>No students enrolled yet.</p>
+                <% } %>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>No active classes created yet.</p>
+    <% } %>
+</main>
+<footer>
+        <%- include('partials/footer.ejs') %>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <title>Students Page</title>
+    <link rel="stylesheet" href="/public/css/student.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <div class="main-content">
+        <h1>Welcome, <%= first_name %>!</h1>
+        <p>This is your student page. Here you can enroll in our classes and see which class schedules you are registered in.</p>
+
+        <% if (message) { %>
+            <p class="message"><%= message %></p>
+        <% } %>
+
+        <h3>Available Classes</h3>
+        <table class="classes-table">
+            <thead>
+                <tr>
+                    <th>Class Name</th>
+                    <th>Description</th>
+                    <th>Instructor</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Enroll</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (classes.length === 0) { %>
+                    <tr>
+                        <td colspan="6">No classes available at the moment.</td>
+                    </tr>
+                <% } else { %>
+                    <% classes.forEach(c => { %>
+                        <tr>
+                            <td><%= c.class_name %></td>
+                            <td><%= c.description %></td>
+                            <td><%= c.instructor_name %></td>
+                            <td><%= c.day_of_week %></td>
+                            <td><%= c.start_time %> - <%= c.end_time %></td>
+                            <td>
+                                <% if (enrolledScheduleIds.includes(c.schedule_id)) { %>
+                                    ✅ Already enrolled
+                                <% } else if (c.schedule_status === 'active') { %>
+                                    <form action="/students/enroll/<%= c.schedule_id %>" method="POST">
+                                        <button type="submit">Enroll</button>
+                                    </form>
+                                <% } else { %>
+                                    ⏸️ Not available
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+
+        <a href="/logout">
+            <button>Logout</button>
+        </a>
+    </div>
+    
+</body>
+<footer>
+    <%- include('partials/footer.ejs') %>
+</footer>
+</html>

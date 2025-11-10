@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <%- include('../partials/header1.ejs') %>
+    <meta charset="UTF-8">
+    <title>Create Instructor</title>
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+
+<body>
+    <%- include('../partials/admin-layout.ejs') %>
+    
+       
+
+        <main class="dashboard-main">
+
+            <!-- Box 1: Formulario -->
+            <div class="box form-box">
+                <h2>Create New Instructor</h2>
+                <form class="form-card" action="/admin/create-instructor" method="POST">
+                    <div class="form-group">
+                        <label for="first_name">First Name:</label>
+                        <input type="text" id="first_name" name="first_name" placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Last Name:</label>
+                        <input type="text" id="last_name" name="last_name" placeholder="Enter last name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" placeholder="Choose a password" required>
+                    </div>
+
+                    <button type="submit" class="btn submit-btn">Create Instructor</button>
+                </form>
+            </div>
+
+            <!-- Box 2: Instructores existentes -->
+            <div class="box instructors-box">
+                <h2>Existing Instructors</h2>
+
+                <% if (instructors && instructors.length > 0) { %>
+                    <ul>
+                    <% instructors.forEach(inst => { %>
+                        <li>
+                            <strong><%= inst.first_name %> <%= inst.last_name %></strong>
+                            <% if (inst.class_name) { %>
+                                - Classes: <%= inst.class_name %>
+                            <% } else { %>
+                                - No classes assigned
+                            <% } %>
+                        </li>
+                    <% }) %>
+                    </ul>
+                <% } else { %>
+                    <p>No instructors yet.</p>
+                <% } %>
+            </div>
+
+        </main>
+    </div>
+
+    <%- include('../partials/footer.ejs') %>
+</body>
+</html>

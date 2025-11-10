@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/classes.css">
+</head>
+
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img class="hero-img" src="/public/images/fitnessdance2.jpg" alt="Fitness Dance">
+        <div class="hero-text">
+            <h1>Our Classes</h1>
+            <p>Explore.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="classes-section">
+     <h2>Explore Our Classes</h2>
+    <div class="classes-list">
+        
+    <div class="class-card">
+     <h2>Latin Rhythms</h2>
+     <img src="/public/images/fitnessdance3.jpg" alt="Latin Rhythms">
+     <p>Latin Rhythms is a fun and energetic dance class inspired by Latin music and culture. Move your body to the beats of salsa, merengue, bachata, and reggaeton while improving coordination, stamina, and mood. Perfect for all fitness levels — feel the rhythm, burn calories, and enjoy every step!</p>        
+             
+             
+     <div>
+     <h2>Kids</h2>
+     <img src="/public/images/child.jpg" alt="Kids">
+     <p>Kids Dance is a fun and energetic class where children learn basic dance moves through games, music, and creativity. It helps improve coordination, confidence, and rhythm while having lots of fun in a safe, supportive environment. Perfect for little ones who love to move and smile!</p>
+     </div>      
+    </div>
+
+    <div class="class-card">
+      <h2>Seniors</h2>
+      <img src="/public/images/seniors.jpg" alt="Seniors">
+      <p>Seniors Dance is a gentle, joyful fitness class designed for older adults. Move at your own pace with easy-to-follow dance routines that improve balance, flexibility, and coordination. Enjoy uplifting music, social connection, and a fun way to stay active, healthy, and full of positive energy!</p>
+    
+      <h2>Kids Holidays</h2>
+      <img src="/public/images/child.jpg" alt="Kids">
+      <p>Kids Holidays Dance is a special holiday program full of movement, laughter, and creativity! Children explore different dance styles, play rhythm games, and enjoy themed activities that keep them active and happy during school breaks. A joyful way to move, learn, and make new friends!</p>
+    </div>
+  </div>
+</div>
+
+        <div class="classes-section">
+            <h2>Available Classes</h2>
+            <div class="classes-list" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                <% if (classes && classes.length > 0) { %>
+                    <% classes.forEach(c => { %>
+                        <div class="class-card" style="width: 250px; text-align: left;">
+                            <h3><%= c.class_name %></h3>
+                            <p><%= c.description %></p>
+                            <% if (c.day_of_week && c.start_time && c.end_time) { %>
+                                <p><strong>Schedule:</strong> 
+                                    <%= c.day_of_week %> 
+                                    <%= c.start_time %> to <%= c.end_time %>
+                                </p>
+                            <% } else { %>
+                                <p><em>No schedule assigned yet.</em></p>
+                            <% } %>
+                            <a href="/login" class="btn-join">Join</a>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p>No classes available at the moment.</p>
+                <% } %>
+            </div>
+        </div>
+
+    </div>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <%- include('partials/header1.ejs') %>
+     
+    <link rel="stylesheet" href="/public/css/contact.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <div class="contact-container">
+        <h1>Contact Us</h1>
+
+        <!-- Mensaje arriba del formulario -->
+        <% if (typeof message !== 'undefined' && message) { %>
+            <div class="form-message <%= message.startsWith('❌') ? 'error' : 'success' %>">
+                <%= message %>
+            </div>
+        <% } %>
+
+        <form class="contact-form" action="/contact" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">Send Message</button>
+            <a href="mailto:info@dancefitness.com?subject=Enquiries">Send Email</a>
+        </form>
+    </div>
+
+</body>
+<footer>
+    <%- include('partials/footer.ejs') %>
+</footer>
+</html>

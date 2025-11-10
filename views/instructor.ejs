@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/styles.css">
+</head>
+
+
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <div class="dashboard-container">
+        <h1>Welcome, <%= first_name %>!</h1>
+        <h2>Your Classes</h2>
+
+        <% if (schedules.length === 0) { %>
+    <p>You don't have any classes yet.</p>
+<% } else { %>
+    <% schedules.forEach(s => { %>
+        <div class="schedule-card">
+            <h3><%= s.class_name %></h3>
+            <p><%= s.description %></p>
+            <p>Day: <%= s.day_of_week %> | <%= s.start_time %> - <%= s.end_time %></p>
+            <p>From <%= s.start_date.toISOString().split('T')[0] %> to <%= s.end_date.toISOString().split('T')[0] %></p>
+            <p>Capacity: <%= s.capacity %></p>
+
+            <h4>Enrolled Students:</h4>
+            <% if (s.students.length === 0) { %>
+                <p>No students yet</p>
+            <% } else { %>
+                <ul>
+                    <% s.students.forEach(student => { %>
+                        <li><%= student.first_name %> <%= student.last_name %> (<%= student.email %>)</li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </div>
+    <% }) %>
+<% } %>
+
+
+    </div>
+    
+</body>
+<footer>
+<%- include('partials/footer.ejs') %>
+</footer>
+</html>

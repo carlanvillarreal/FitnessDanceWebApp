@@ -1,0 +1,219 @@
+/* ==================== General Styles ==================== */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #d25ed0;
+    padding-top: 70px; /* espacio para navbar fijo */
+    padding-bottom: 90px; /* espacio para footer fijo */
+    text-align: center;
+}
+
+/* ==================== Hero Section ==================== */
+.hero {
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+.hero-img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(60%);
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: yellowgreen;
+}
+
+
+/* ==================== Featured Classes Section ==================== */
+.classes-section {
+  position: relative;
+  background-image: url("/public/images/fondo3.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: 40px;
+  margin-bottom: 50px;
+  padding: 80px 0; /* espacio interno arriba y abajo */
+  z-index: 1;
+  overflow: hidden; /* evita que el fondo se extienda fuera */
+}
+
+/* Capa semitransparente */
+.classes-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* oscuro con transparencia */
+  z-index: 0;
+}
+
+/* Contenido encima del fondo */
+.classes-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.classes-section h2 {
+  color: rgb(157, 62, 157);
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.7); /* opcional, mejora legibilidad */
+}
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: 50%;
+    gap: 30px;
+    justify-content: center;
+    margin: 0 auto;
+    
+}
+
+.class-card {
+    background: rgba(127, 17, 17, 0.1); /* Transparencia para overlay */
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+
+    display: flex; /* Para que el contenido se distribuya */
+    flex-direction: column;
+    justify-content: center;
+}
+
+.class-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.class-card h2 {
+     margin-top: 0;
+    color: black;
+    text-align: center;
+}
+
+.class-card p {
+    margin: 5px 0;
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Responsive: 1 columna en pantallas menores a 768px */
+@media (max-width: 768px) {
+    .classes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==================== Available Classes Section ==================== */
+.available-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+   
+}
+
+.available-section h2 {
+    text-align: center;
+    color: #333;
+}
+
+.classes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center; /* centra las tarjetas */
+}
+
+.class-card {
+    background-color: ghostwhite;
+    border-radius: 12px;
+    padding: 20px;
+    flex: 1 1 250px;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.class-card h3 {
+    margin-top: 0;
+    color: #FF4C4C;
+    text-align: center;
+}
+
+.class-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.btn-join {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+    padding: 10px;
+    background-color: green;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-join:hover {
+    background-color: #e04040;
+}
+
+/* ==================== Responsive Styles ==================== */
+@media (max-width: 768px) {
+    .grade-card {
+        flex: 1 1 100%;
+    }
+
+    .class-card {
+        flex: 1 1 100%;
+    }
+}
+
+/* ==================== Footer Styles ==================== */
+.footer {
+    background-color: #222;
+    color: #fff;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+}

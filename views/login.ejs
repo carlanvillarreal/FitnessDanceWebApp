@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/header1.ejs') %>
+  <link rel="stylesheet" href="/css/styles.css"> <!-- 🔹 sin /public -->
+  <title>Login</title>
+</head>
+<body>
+  <%- include('partials/navbar1.ejs') %>
+
+  <section class="contact-section">
+    <div class="form-box">
+      <h1>Login</h1>
+
+      <% if (typeof message !== 'undefined' && message) { %>
+        <div class="form-message <%= message.startsWith('❌') ? 'error' : 'success' %>">
+          <%= message %>
+        </div>
+      <% } %>
+
+      <form action="/login" method="POST" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Your username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Your password" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Log in</button>
+
+        <p style="margin-top:14px; font-size:0.95rem; color:#555;">
+          Don’t have an account? <a href="/register" style="color:#ff4c4c;">Register</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <%- include('partials/footer.ejs') %>
+  </footer>
+</body>
+</html>

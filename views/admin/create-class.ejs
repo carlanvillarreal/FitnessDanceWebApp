@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <%- include('../partials/header1.ejs') %>
+    <meta charset="UTF-8">
+    <title>Create & Manage Classes</title>
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+
+
+   <%- include('../partials/admin-layout.ejs') %>
+
+    <!-- ===================== Existing Schedules ===================== -->
+    <div class="box">
+        <h2>Existing Class Schedules</h2>
+        <% if (schedules.length > 0) { %>
+            <% schedules.forEach(s => { %>
+                <form class="schedule-form" action="/admin/schedules/<%= s.schedule_id %>/edit" method="POST">
+                    <h3><%= s.class_name %> </h3>
+                         <p><%= s.description %></p>
+                    <div class="form-row">
+                        <label>Day:</label>
+                        <select name="day_of_week" required>
+                            <% ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach(d => { %>
+                                <option value="<%= d %>" <%= s.day_of_week === d ? 'selected' : '' %> ><%= d %></option>
+                            <% }) %>
+                        </select>
+
+                        <label>Time:</label>
+                        <input type="time" name="start_time" value="<%= s.start_time %>" required>
+                        <label>to:</label>
+                        <input type="time" name="end_time" value="<%= s.end_time %>" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Start Date:</label>
+                        <input type="date" name="start_date" value="<%= s.start_date ? s.start_date.toISOString().split('T')[0] : '' %>" required>
+                        <label>End Date:</label>
+                        <input type="date" name="end_date" value="<%= s.end_date ? s.end_date.toISOString().split('T')[0] : '' %>" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Instructor:</label>
+                        <select name="instructor_id">
+                            <option value="">None</option>
+                            <% instructors.forEach(i => { %>
+                                <option value="<%= i.id %>" <%= i.id === s.instructor_id ? 'selected' : '' %> ><%= i.first_name %> <%= i.last_name %></option>
+                            <% }) %>
+                        </select>
+
+                        <label>Status:</label>
+                        <select name="status" required>
+                            <option value="active" <%= s.status === 'active' ? 'selected' : '' %>>Active</option>
+                            <option value="inactive" <%= s.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        </select>
+
+                        <label>Capacity:</label>
+                        <input type="number" name="capacity" value="<%= s.capacity || '' %>">
+                    </div>
+
+                    <button type="submit" class="btn">Save</button>
+                </form>
+                <hr>
+            <% }) %>
+        <% } else { %>
+            <p>No class schedules yet.</p>
+        <% } %>
+    </div>
+
+    <!-- ===================== Create New Schedule ===================== -->
+    <div class="box">
+        <h2>Create New Class Schedule</h2>
+        <form action="/admin/create-class" method="POST">
+            <div class="form-row">
+                <label>Class:</label>
+                <select name="class_id" required>
+                    <% classes.forEach(c => { %>
+                        <option value="<%= c.id %>"><%= c.class_name %> - <%= c.description %></option>
+                    <% }) %>
+                </select>
+
+                <label>Day:</label>
+                <select name="day_of_week" required>
+                    <% ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach(d => { %>
+                        <option value="<%= d %>"><%= d %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Start:</label>
+                <input type="time" name="start_time" required>
+                <label>End:</label>
+                <input type="time" name="end_time" required>
+            </div>
+
+            <div class="form-row">
+                <label>Start Date:</label>
+                <input type="date" name="start_date" required>
+                <label>End Date:</label>
+                <input type="date" name="end_date" required>
+            </div>
+
+            <div class="form-row">
+                <label>Instructor:</label>
+                <select name="instructor_id">
+                    <option value="">None</option>
+                    <% instructors.forEach(i => { %>
+                        <option value="<%= i.id %>"><%= i.first_name %> <%= i.last_name %></option>
+                    <% }) %>
+                </select>
+
+                <label>Status:</label>
+                <select name="status" required>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <label>Capacity:</label>
+                <input type="number" name="capacity">
+            </div>
+
+            <button type="submit" class="btn">Create Schedule</button>
+        </form>
+    </div>
+
+</div>
+ <%- include('../partials/footer.ejs') %>
+</body>
+</html>

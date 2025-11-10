@@ -1,0 +1,45 @@
+<html>
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/css/styles.css">
+    <title>Register</title>
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+
+    <div class="form-container">
+        <h1>User Registration</h1>
+        <form action="/register" method="post">
+
+            <input type="text" name="first_name" placeholder="First Name" title="Enter your first name" required>
+
+            <input type="text" name="last_name" placeholder="Last Name" title="Enter your last name" required>
+
+            <input type="text" name="username" placeholder="Username" title="Choose a username" required>
+
+            <input type="email" name="email" placeholder="Email" title="Enter a valid email address" required>
+
+            <input type="password" name="password" placeholder="Password" title="Choose a secure password" required>
+         
+            <input type="hidden" name="role" value="student">
+
+            <input type="submit" value="Register">
+          <!--  <label for="role">Role</label>
+            <select name="role" id="role" required>
+                <option value="student" selected>Student</option>
+                <option value="instructor">Instructor</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <input type="submit" value="Register"> --> 
+        </form>
+
+    <div class="centered-link">
+    <h4><a href="/login" class="register-link">Login</a></h4>
+</div>
+    </div>
+</body>
+<footer>
+<%- include('partials/footer.ejs') %>
+</footer>
+</html>
